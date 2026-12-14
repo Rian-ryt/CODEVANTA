@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Arena | CODEVANTA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg:#090611;
+    --panel:#171022;
+    --purple:#9333ea;
+    --violet:#c084fc;
+    --muted:#a99bbd;
+    --white:#fff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+    background:var(--bg);
+    color:var(--white);
+    font-family:Inter,sans-serif;
+    min-height:100vh;
+}
+nav {
+    padding:22px 8%;
+    border-bottom:1px solid #ffffff15;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo {font-size:24px;font-weight:900;letter-spacing:2px}
+.logo span {color:var(--violet)}
+nav a {color:var(--muted);text-decoration:none;font-size:14px}
+main {max-width:950px;margin:55px auto;padding:0 22px}
+.heading {text-align:center;margin-bottom:38px}
+.tag {
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:#9333ea22;
+    color:#d9b4ff;
+    border:1px solid #9333ea55;
+    font-size:11px;
+    letter-spacing:1px;
+}
+h1 {font-size:42px;margin:17px 0 10px}
+.gradient {
+    background:linear-gradient(100deg,#a855f7,#e4b8ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.subtitle {color:var(--muted);line-height:1.7;font-size:14px}
+.panel {
+    background:linear-gradient(145deg,#1c1229,#110b1c);
+    border:1px solid #ffffff17;
+    border-radius:20px;
+    padding:32px;
+    box-shadow:0 15px 70px #761ac322;
+}
+.section-label {
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+.choices {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin-bottom:28px;
+}
+.choice {
+    padding:20px 12px;
+    background:#ffffff08;
+    color:white;
+    border:1px solid #ffffff20;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.2s;
+    text-align:center;
+}
+.choice:hover,.choice.selected {
+    border-color:#b46cff;
+    background:#9333ea24;
+    box-shadow:0 0 20px #9333ea20;
+}
+.choice .symbol {font-size:27px;margin-bottom:9px}
+.choice strong {display:block;font-size:14px}
+.choice small {display:block;color:var(--muted);margin-top:6px;font-size:11px}
+.primary {
+    background:linear-gradient(110deg,#8428d5,#bd55ff);
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:15px 25px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    transition:.2s;
+}
+.primary:hover {transform:translateY(-2px);box-shadow:0 0 25px #a855f755}
+.primary:disabled {opacity:.4;cursor:not-allowed;transform:none}
+.center {text-align:center}
+.hidden {display:none!important}
+.quiz-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+.pill {
+    background:#9333ea25;
+    color:#d9b4ff;
+    padding:9px 14px;
+    border-radius:20px;
+    font-size:12px;
+}
+.timer {
+    border:1px solid #ffffff25;
+    padding:9px 14px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:13px;
+}
+.timer.warning {color:#ff7c91;border-color:#ff7c91}
+.progress-track {
+    height:7px;
+    background:#ffffff17;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:28px;
+}
+.progress-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#8535d5,#d4a0ff);
+    transition:width .3s;
+}
+.question-number {font-size:12px;color:var(--muted);margin-bottom:12px}
+.question {font-size:22px;line-height:1.55;margin-bottom:25px}
+.options {display:grid;gap:12px}
+.option {
+    text-align:left;
+    background:#ffffff08;
+    border:1px solid #ffffff20;
+    color:white;
+    padding:17px;
+    border-radius:11px;
+    cursor:pointer;
+    transition:.2s;
+    font-size:14px;
+}
+.option:hover:not(:disabled) {border-color:#bd7cff;background:#9333ea20}
+.option.correct {border-color:#4ade80;background:#14532d55}
+.option.wrong {border-color:#fb7185;background:#88133755}
+.option:disabled {cursor:default}
+.feedback {
+    margin-top:20px;
+    padding:17px;
+    border-radius:10px;
+    background:#ffffff09;
+    color:#d9cce8;
+    font-size:13px;
+    line-height:1.7;
+}
+.actions {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-top:25px;
+}
+.muted {color:var(--muted);font-size:12px}
+.result-score {
+    font-size:60px;
+    font-weight:900;
+    margin:20px 0 5px;
+}
+.result-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:30px 0;
+}
+.result-box {
+    background:#ffffff09;
+    border:1px solid #ffffff15;
+    padding:18px 8px;
+    border-radius:12px;
+    text-align:center;
+}
+.result-box strong {display:block;font-size:23px;color:#d4a0ff}
+.result-box span {display:block;color:var(--muted);font-size:11px;margin-top:7px}
+.message {color:var(--muted);font-size:14px;line-height:1.8}
+@media(max-width:600px) {
+    h1 {font-size:32px}
+    .panel {padding:20px}
+    .choices {grid-template-columns:1fr}
+    .choice {display:flex;align-items:center;text-align:left;gap:15px}
+    .choice .symbol {margin:0}
+    .result-grid {grid-template-columns:1fr}
+    .question {font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">CODE<span>VANTA</span></div>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<main>
+    <div class="heading">
+        <span class="tag">⚡ THE CHALLENGE STARTS HERE</span>
+        <h1>Welcome to <span class="gradient">Quiz Arena</span></h1>
+        <p class="subtitle">Test your knowledge. Earn XP. Become a champion.</p>
+    </div>
+
+    <!-- SETUP SCREEN -->
+    <section class="panel" id="setup">
+        <div class="section-label">01 / SELECT YOUR LANGUAGE</div>
+        <div class="choices" id="languageChoices">
+            <button class="choice selected" data-value="Java">
+                <div class="symbol">☕</div>
+                <div><strong>Java</strong><small>Core programming</small></div>
+            </button>
+            <button class="choice" data-value="Python">
+                <div class="symbol">🐍</div>
+                <div><strong>Python</strong><small>Programming basics</small></div>
+            </button>
+            <button class="choice" data-value="SQL">
+                <div class="symbol">🗄️</div>
+                <div><strong>SQL</strong><small>Database knowledge</small></div>
+            </button>
+        </div>
+
+        <div class="section-label">02 / CHOOSE YOUR DIFFICULTY</div>
+        <div class="choices" id="levelChoices">
+            <button class="choice selected" data-value="Beginner">
+                <div class="symbol">🌱</div>
+                <div><strong>Beginner</strong><small>Start your journey</small></div>
+            </button>
+            <button class="choice" data-value="Intermediate">
+                <div class="symbol">🔥</div>
+                <div><strong>Intermediate</strong><small>Test your skills</small></div>
+            </button>
+            <button class="choice" data-value="Advanced">
+                <div class="symbol">👑</div>
+                <div><strong>Advanced</strong><small>Master the challenge</small></div>
+            </button>
+        </div>
+
+        <p class="muted center" style="margin-bottom:20px">
+            5 questions · 20 seconds per question · 10 XP per correct answer
+        </p>
+        <div class="center">
+            <button class="primary" id="startButton">Start Challenge →</button>
+        </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="panel hidden" id="quiz">
+        <div class="quiz-top">
+            <span class="pill" id="category">JAVA / BEGINNER</span>
+            <span class="timer" id="timer">⏱ 20s</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="question-number" id="questionNumber">QUESTION 01 / 05</div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="options" id="options"></div>
+        <div class="feedback hidden" id="feedback"></div>
+        <div class="actions">
+            <span class="muted" id="answerStatus">Choose your answer</span>
+            <button class="primary" id="nextButton" disabled>Next Question →</button>
+        </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="panel hidden center" id="results">
+        <span class="tag">🏆 CHALLENGE COMPLETED</span>
+        <h1 style="margin-top:22px">Your Results</h1>
+        <div class="result-score gradient" id="score">0%</div>
+        <p class="message" id="resultMessage"></p>
+        <div class="result-grid">
+            <div class="result-box"><strong id="correctCount">0</strong><span>Correct answers</span></div>
+            <div class="result-box"><strong id="xpEarned">0</strong><span>XP earned</span></div>
+            <div class="result-box"><strong id="timeTaken">0s</strong><span>Time used</span></div>
+        </div>
+        <p class="message" id="resultDetail"></p>
+        <div style="margin-top:25px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+            <button class="primary" onclick="restartQuiz()">Play Again ↻</button>
+            <a href="index.html" style="color:#d4a0ff;text-decoration:none;padding:15px">Back Home</a>
+        </div>
+    </section>
+</main>
+
+<script>
+const questionBank = {
+ Java: {
+  Beginner: [
+   {q:"Which keyword is used to create a class in Java?",o:["function","class","define","object"],a:1,e:"The class keyword declares a class in Java."},
+   {q:"Which method is the entry point of a Java application?",o:["start()","run()","main()","execute()"],a:2,e:"The main method is the standard entry point of a Java application."},
+   {q:"Which data type stores whole numbers?",o:["int","String","boolean","char"],a:0,e:"int stores integer values such as 10 and 25."},
+   {q:"Which symbol ends a Java statement?",o:[" : ","; ",",","."],a:1,e:"A semicolon terminates most Java statements."},
+   {q:"Which keyword creates an object?",o:["make","new","create","this"],a:1,e:"The new keyword creates an object."}
+  ],
+  Intermediate: [
+   {q:"Which collection does not allow duplicate elements?",o:["ArrayList","LinkedList","HashSet","Vector"],a:2,e:"HashSet stores unique elements."},
+   {q:"What is method overloading?",o:["Same method name with different parameters","Deleting a method","Changing a variable","Hiding a class"],a:0,e:"Overloading uses the same method name with different parameter lists."},
+   {q:"Which keyword prevents a class from being inherited?",o:["static","final","private","abstract"],a:1,e:"A final class cannot be extended."},
+   {q:"Which block is commonly used to handle exceptions?",o:["try-catch","if-else","for-while","switch-case"],a:0,e:"try-catch handles exceptions that occur during execution."},
+   {q:"Which interface is the root of the Java collection hierarchy?",o:["List","Map","Collection","Iterator"],a:2,e:"Collection is the root interface for List, Set and Queue."}
+  ],
+  Advanced: [
+   {q:"What does the volatile keyword primarily guarantee?",o:["Atomicity of all operations","Visibility of updates across threads","Object immutability","Thread termination"],a:1,e:"volatile provides visibility and ordering guarantees for reads and writes."},
+   {q:"Which operation is atomic in ConcurrentHashMap?",o:["A full iteration","A single put operation","All multi-step transactions","A whole map traversal"],a:1,e:"Individual operations such as put are thread-safe."},
+   {q:"What is the main purpose of the JVM garbage collector?",o:["Compile source code","Reclaim unreachable objects","Create threads","Manage SQL queries"],a:1,e:"Garbage collection reclaims memory occupied by unreachable objects."},
+   {q:"Which feature supports defining behavior with a method implementation in an interface?",o:["Default methods","Constructors","Packages","Primitive types"],a:0,e:"Default methods allow interfaces to provide method implementations."},
+   {q:"What does CompletableFuture support?",o:["Asynchronous computation","Database schema design","Memory allocation only","Class inheritance"],a:0,e:"CompletableFuture supports asynchronous and composable computations."}
+  ]
+ },
+ Python: {
+  Beginner: [
+   {q:"Which symbol starts a comment in Python?",o:["//","#","<!--",";"],a:1,e:"The # symbol starts a single-line comment."},
+   {q:"Which function displays output?",o:["show()","echo()","print()","displayText()"],a:2,e:"print() displays output in Python."},
+   {q:"Which type stores True or False?",o:["int","str","bool","list"],a:2,e:"bool is Python's Boolean data type."},
+   {q:"Which brackets create a list?",o:["{}","[]","()","<>"],a:1,e:"Square brackets create a list."},
+   {q:"Which keyword defines a function?",o:["func","function","def","method"],a:2,e:"The def keyword defines a function."}
+  ],
+  Intermediate: [
+   {q:"Which structure stores key-value pairs?",o:["Tuple","Dictionary","Set","String"],a:1,e:"A dictionary stores key-value pairs."},
+   {q:"What does len([1,2,3]) return?",o:["2","3","4","1"],a:1,e:"The list contains three elements."},
+   {q:"Which keyword handles exceptions?",o:["catch","except","error","handle"],a:1,e:"Python uses except to handle exceptions."},
+   {q:"What is a tuple?",o:["Mutable list","Immutable sequence","Dictionary","Function"],a:1,e:"Tuples are immutable sequences."},
+   {q:"Which keyword creates a generator?",o:["return","yield","break","pass"],a:1,e:"yield produces values from a generator."}
+  ],
+  Advanced: [
+   {q:"What does the GIL traditionally control in CPython?",o:["Memory size","Execution of Python bytecode by threads","SQL access","File permissions"],a:1,e:"The Global Interpreter Lock coordinates access to Python object state in traditional CPython builds."},
+   {q:"What is a decorator?",o:["A syntax for modifying or wrapping a callable","A database table","A loop","A variable type"],a:0,e:"Decorators wrap or modify callable behavior."},
+   {q:"Which method supports custom iteration?",o:["__iter__()","__print__()","__loop__()","__start__()"],a:0,e:"__iter__() returns an iterator."},
+   {q:"What does asyncio primarily support?",o:["Asynchronous I/O","Image editing","Static typing only","Database indexing"],a:0,e:"asyncio supports concurrent asynchronous I/O."},
+   {q:"What does a context manager commonly provide?",o:["Automatic resource setup and cleanup","Class inheritance","Sorting","Compilation"],a:0,e:"Context managers manage setup and cleanup, commonly through with."}
+  ]
+ },
+ SQL: {
+  Beginner: [
+   {q:"Which SQL command retrieves data?",o:["GET","SELECT","FETCH ALL","OPEN"],a:1,e:"SELECT retrieves rows from database tables."},
+   {q:"Which clause filters rows?",o:["ORDER BY","GROUP BY","WHERE","JOIN"],a:2,e:"WHERE filters rows using a condition."},
+   {q:"Which command adds a new row?",o:["INSERT","UPDATE","ALTER","DROP"],a:0,e:"INSERT adds new records to a table."},
+   {q:"Which keyword sorts query results?",o:["SORT","ORDER BY","ARRANGE","GROUP"],a:1,e:"ORDER BY sorts query results."},
+   {q:"Which command changes existing records?",o:["CHANGE","MODIFY","UPDATE","RENAME"],a:2,e:"UPDATE changes existing rows."}
+  ],
+  Intermediate: [
+   {q:"Which JOIN returns matching rows from both tables?",o:["INNER JOIN","CROSS JOIN","FULL JOIN","SELF JOIN"],a:0,e:"INNER JOIN returns rows with matching join conditions."},
+   {q:"Which function counts rows?",o:["SUM()","COUNT()","TOTAL()","NUMBER()"],a:1,e:"COUNT() counts rows or non-null values, depending on its argument."},
+   {q:"Which clause filters grouped results?",o:["WHERE","ORDER BY","HAVING","LIMIT"],a:2,e:"HAVING filters groups after aggregation."},
+   {q:"What is a primary key?",o:["A unique row identifier","A duplicate value","A query","A database view"],a:0,e:"A primary key uniquely identifies each row."},
+   {q:"Which command removes all rows but keeps the table structure?",o:["DROP TABLE","TRUNCATE TABLE","DELETE DATABASE","REMOVE"],a:1,e:"TRUNCATE removes table rows while retaining the table definition."}
+  ],
+  Advanced: [
+   {q:"What does ACID stand for?",o:["Atomicity, Consistency, Isolation, Durability","Access, Control, Index, Data","Atomicity, Cache, Integrity, Design","None"],a:0,e:"ACID describes key transaction properties."},
+   {q:"What is a database index mainly used for?",o:["Speeding up data retrieval","Encrypting passwords","Deleting rows","Creating users"],a:0,e:"Indexes can improve lookup performance, with storage and write costs."},
+   {q:"What is a correlated subquery?",o:["A subquery referencing the outer query","A query without SELECT","A table index","A stored file"],a:0,e:"A correlated subquery uses values from the outer query."},
+   {q:"Which isolation level prevents dirty reads?",o:["Read Uncommitted","Read Committed","None","No isolation"],a:1,e:"Read Committed prevents dirty reads."},
+   {q:"What is a database deadlock?",o:["Transactions waiting on each other's locks","A deleted table","A slow SELECT","A backup"],a:0,e:"A deadlock occurs when transactions wait cyclically for resources."}
+  ]
+ }
+};
+
+let language="Java";
+let level="Beginner";
+let questions=[];
+let current=0;
+let score=0;
+let totalSeconds=0;
+let remaining=20;
+let timerId=null;
+let answered=false;
+let startedAt=0;
+
+const $ = id => document.getElementById(id);
+
+function selectChoice(containerId, callback) {
+ $(containerId).querySelectorAll(".choice").forEach(button => {
+  button.addEventListener("click", () => {
+   $(containerId).querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));
+   button.classList.add("selected");
+   callback(button.dataset.value);
+  });
+ });
+}
+selectChoice("languageChoices",value=>language=value);
+selectChoice("levelChoices",value=>level=value);
+
+function showScreen(id) {
+ ["setup","quiz","results"].forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
+}
+
+$("startButton").addEventListener("click",startQuiz);
+$("nextButton").addEventListener("click",nextQuestion);
+
+function startQuiz() {
+ questions=[...questionBank[language][level]];
+ current=0;
+ score=0;
+ totalSeconds=0;
+ startedAt=Date.now();
+ showScreen("quiz");
+ $("category").textContent=language.toUpperCase()+" / "+level.toUpperCase();
+ renderQuestion();
+}
+
+function renderQuestion() {
+ clearInterval(timerId);
+ answered=false;
+ remaining=20;
+ const item=questions[current];
+
+ $("questionNumber").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / ${questions.length}`;
+ $("questionText").textContent=item.q;
+ $("progress").style.width=(current/questions.length*100)+"%";
+ $("options").innerHTML="";
+ $("feedback").classList.add("hidden");
+ $("answerStatus").textContent="Choose your answer";
+ $("nextButton").disabled=true;
+ $("nextButton").textContent=current===questions.length-1?"View Results →":"Next Question →";
+
+ item.o.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.className="option";
+  button.textContent=String.fromCharCode(65+index)+".  "+option;
+  button.addEventListener("click",()=>chooseAnswer(index));
+  $("options").appendChild(button);
+ });
+ updateTimer();
+ timerId=setInterval(()=>{
+  remaining--;
+  totalSeconds++;
+  updateTimer();
+  if(remaining<=0) {
+   clearInterval(timerId);
+   chooseAnswer(-1);
+  }
+ },1000);
+}
+
+function updateTimer() {
+ $("timer").textContent="⏱ "+remaining+"s";
+ $("timer").classList.toggle("warning",remaining<=5);
+}
+
+function chooseAnswer(index) {
+ if(answered)return;
+ answered=true;
+ clearInterval(timerId);
+
+ const item=questions[current];
+ const buttons=[...$("options").children];
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(i===item.a)button.classList.add("correct");
+  else if(i===index)button.classList.add("wrong");
+ });
+
+ if(index===item.a) {
+  score++;
+  $("answerStatus").textContent="✓ Correct answer! +10 XP";
+ } else if(index===-1) {
+  $("answerStatus").textContent="Time is up!";
+ } else {
+  $("answerStatus").textContent="Not quite. Keep learning!";
+ }
+
+ $("feedback").textContent=item.e;
+ $("feedback").classList.remove("hidden");
+ $("nextButton").disabled=false;
+}
+
+function nextQuestion() {
+ if(!answered)return;
+ current++;
+ if(current<questions.length)renderQuestion();
+ else finishQuiz();
+}
+
+function finishQuiz() {
+ clearInterval(timerId);
+ const percentage=Math.round(score/questions.length*100);
+ const xp=score*10;
+ const elapsed=Math.round((Date.now()-startedAt)/1000);
+
+ $("progress").style.width="100%";
+ $("score").textContent=percentage+"%";
+ $("correctCount").textContent=score+"/"+questions.length;
+ $("xpEarned").textContent="+"+xp;
+ $("timeTaken").textContent=elapsed+"s";
+
+ let message="Every challenge is a chance to improve.";
+ if(percentage===100)message="Outstanding! Perfect score. You're a CODEVANTA champion! 👑";
+ else if(percentage>=80)message="Excellent work! Your coding knowledge is growing fast. 🔥";
+ else if(percentage>=60)message="Great effort! You're making progress. Keep going! ⚡";
+ else message="Keep practising. Every expert starts somewhere. 🌱";
+
+ $("resultMessage").textContent=message;
+ $("resultDetail").textContent=`You completed ${language} at ${level} level. You answered ${score} out of ${questions.length} questions correctly.`;
+ showScreen("results");
+}
+
+function restartQuiz() {
+ showScreen("setup");
+}
+</script>
+</body>
+</html>

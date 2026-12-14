@@ -1,0 +1,1115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEVANTA | Think. Code. Conquer.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono&display=swap');
+
+:root {
+    --bg: #090610;
+    --panel: #171020;
+    --purple: #a855f7;
+    --violet: #7928ca;
+    --pink: #d946ef;
+    --white: #ffffff;
+    --muted: #aaa0b8;
+    --border: rgba(190,130,255,.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+button, a {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(9,6,16,.94);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    color: #c9bfd4;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(110deg,var(--violet),var(--pink));
+    box-shadow: 0 8px 30px rgba(168,85,247,.22);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(168,85,247,.35);
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-outline {
+    color: white;
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.hero {
+    min-height: 690px;
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    background:
+    radial-gradient(ellipse at 18% 40%,rgba(107,33,168,.22),transparent 55%),
+    radial-gradient(ellipse at 85% 50%,rgba(147,51,234,.15),transparent 50%);
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #dfb8ff;
+    background: rgba(147,51,234,.10);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(55px,6vw,88px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -4px;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg,#a855f7,#e879f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 540px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.preview-card {
+    background: rgba(30,18,43,.9);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 20px 80px rgba(100,30,180,.16);
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 38px;
+}
+
+.level-tag {
+    color: #e4b8ff;
+    background: rgba(168,85,247,.2);
+    border-radius: 30px;
+    padding: 8px 13px;
+}
+
+.preview-card h3 {
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.code-window {
+    background: #090610;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px 24px;
+    font-family: 'Space Mono',monospace;
+    font-size: 13px;
+    line-height: 2.2;
+    color: #d8b4fe;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.code-green {
+    color: #86efac;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #30263b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 75%;
+    background: linear-gradient(90deg,#9333ea,#e879f9);
+    transition: width .3s;
+}
+
+.xp-box {
+    background: rgba(168,85,247,.1);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.xp-box strong {
+    color: #e9b4ff;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px,4vw,48px);
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.features {
+    background: #0e0916;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 32px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.feature-card:hover, .level-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.arena-section {
+    background:
+    radial-gradient(ellipse at 50% 0%,rgba(126,34,206,.18),transparent 60%);
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.level-card {
+    padding: 32px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.level-card .level-number {
+    font-size: 13px;
+    color: #d8a8ff;
+    margin-bottom: 20px;
+}
+
+.level-card h3 {
+    font-size: 24px;
+    margin-bottom: 13px;
+}
+
+.level-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 55px;
+    margin-bottom: 25px;
+}
+
+.level-card button {
+    width: 100%;
+}
+
+.quiz-area {
+    display: none;
+    max-width: 850px;
+    margin: 50px auto 0;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #d8b4fe;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.quiz-area h3 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.answer-list {
+    display: grid;
+    gap: 13px;
+}
+
+.answer-btn {
+    background: #21172d;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.answer-btn:hover:not(:disabled) {
+    border-color: var(--purple);
+    background: #342044;
+}
+
+.answer-btn:disabled {
+    cursor: not-allowed;
+}
+
+.answer-btn.correct {
+    border-color: #22c55e;
+    background: rgba(34,197,94,.12);
+}
+
+.answer-btn.wrong {
+    border-color: #ef4444;
+    background: rgba(239,68,68,.12);
+}
+
+.quiz-bottom {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#feedback {
+    color: #d8b4fe;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+.result-box {
+    display: none;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.result-box h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.result-score {
+    font-size: 58px;
+    font-weight: 900;
+    color: #d8a8ff;
+    margin: 20px 0;
+}
+
+.result-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+#connectionStatus {
+    color: #86efac;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+footer {
+    padding: 35px 8%;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width:850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 75px;
+    }
+
+    .feature-grid, .level-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 0 5%;
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .nav-links .btn {
+        display: none;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home" class="logo">CODE<span>VANTA</span></a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#arena">Quiz Arena</a>
+        <a href="#arena" class="btn btn-primary">Get Started ↗</a>
+    </div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div>
+        <div class="eyebrow">✦ THE NEXT GENERATION CODING PLATFORM</div>
+
+        <h1>
+            Think.<br>
+            Code.<br>
+            <span class="gradient-text">Conquer.</span>
+        </h1>
+
+        <p>
+            Turn your coding skills into achievements.
+            Challenge yourself, master programming,
+            earn XP and rise through the ranks with CODEVANTA.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#arena" class="btn btn-primary">
+                Explore Quiz Arena →
+            </a>
+
+            <a href="#features" class="btn btn-outline">
+                Discover Platform
+            </a>
+        </div>
+    </div>
+
+    <div class="preview-card">
+
+        <div class="preview-top">
+            <span>CODEVANTA / QUIZ ARENA</span>
+            <span class="level-tag">LEVEL 02</span>
+        </div>
+
+        <h3>Your next challenge awaits.</h3>
+
+        <div class="code-window">
+            public class Challenge {<br>
+            &nbsp;&nbsp;public static void main(String[] args) {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">int</span> skills = 100;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">"Keep Growing!"</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;);<br>
+            &nbsp;&nbsp;}<br>
+            }
+        </div>
+
+        <div class="progress-info">
+            <span>Challenge Progress</span>
+            <span>75%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="xp-box">
+            <span>⚡ Total XP earned</span>
+            <strong>+250 XP</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+        <div class="eyebrow">WHY CODEVANTA?</div>
+        <h2>Level up your <span class="gradient-text">potential.</span></h2>
+        <p>More than a quiz. Your personal coding growth journey.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Skill Challenges</h3>
+            <p>Test your knowledge through programming challenges at different difficulty levels.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Earn XP</h3>
+            <p>Earn experience points for every correct answer and track your progress.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>Become a Champion</h3>
+            <p>Improve your performance and work towards mastering programming.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="arena-section" id="arena">
+
+    <div class="section-heading">
+        <div class="eyebrow">CODEVANTA / QUIZ ARENA</div>
+        <h2>Choose Your <span class="gradient-text">Challenge.</span></h2>
+        <p>Select your difficulty and prove your programming skills.</p>
+    </div>
+
+    <div class="level-grid">
+
+        <div class="level-card">
+            <div class="level-number">LEVEL 01 / BEGINNER</div>
+            <h3>Beginner</h3>
+            <p>Start your coding journey with fundamental programming questions.</p>
+            <button class="btn btn-primary" onclick="startQuiz('Beginner')">
+                Start Challenge →
+            </button>
+        </div>
+
+        <div class="level-card">
+            <div class="level-number">LEVEL 02 / INTERMEDIATE</div>
+            <h3>Intermediate</h3>
+            <p>Test your understanding of programming concepts and logic.</p>
+            <button class="btn btn-primary" onclick="startQuiz('Intermediate')">
+                Start Challenge →
+            </button>
+        </div>
+
+        <div class="level-card">
+            <div class="level-number">LEVEL 03 / ADVANCED</div>
+            <h3>Advanced</h3>
+            <p>Push your limits with challenging programming questions.</p>
+            <button class="btn btn-primary" onclick="startQuiz('Advanced')">
+                Start Challenge →
+            </button>
+        </div>
+
+    </div>
+
+    <div class="quiz-area" id="quizArea">
+
+        <div id="quizContent">
+
+            <div class="quiz-meta">
+                <span id="quizLevel">BEGINNER</span>
+                <span>⏱ <span id="timer">20</span>s</span>
+            </div>
+
+            <div id="connectionStatus">● Connecting to CODEVANTA Java server...</div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="quizProgress" style="width:0%"></div>
+            </div>
+
+            <div class="quiz-meta">
+                <span id="questionCount">Question 1</span>
+                <span id="currentXP">0 XP</span>
+            </div>
+
+            <h3 id="questionText">Question appears here</h3>
+
+            <div class="answer-list" id="answerList"></div>
+
+            <p id="feedback"></p>
+
+            <div class="quiz-bottom">
+                <span id="scoreText">Score: 0</span>
+                <button class="btn btn-primary" id="nextButton"
+                    onclick="nextQuestion()" disabled>
+                    Next Question →
+                </button>
+            </div>
+
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div style="font-size:55px">🏆</div>
+            <h2>Challenge Completed!</h2>
+            <div class="result-score" id="finalScore">0/3</div>
+            <p id="resultMessage"></p>
+            <button class="btn btn-primary" onclick="restartQuiz()">
+                Play Again ↻
+            </button>
+            <button class="btn btn-outline" onclick="closeQuiz()">
+                Back to Arena
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <a href="#home" class="logo">CODE<span>VANTA</span></a>
+    <p style="margin-top:15px">Think. Code. Challenge. Conquer.</p>
+    <p style="margin-top:10px">© 2026 CODEVANTA. All rights reserved.</p>
+</footer>
+
+<script>
+
+const API_URL = "/api/quiz";
+
+let selectedLevel = "Beginner";
+let currentQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let totalXP = 0;
+let seconds = 20;
+let timerInterval = null;
+let answered = false;
+let requestInProgress = false;
+
+async function startQuiz(level) {
+
+    selectedLevel = level;
+    questionIndex = 0;
+    score = 0;
+    totalXP = 0;
+    answered = false;
+
+    clearInterval(timerInterval);
+
+    const quizArea = document.getElementById("quizArea");
+
+    document.getElementById("quizContent").style.display = "block";
+    document.getElementById("resultBox").style.display = "none";
+    quizArea.style.display = "block";
+
+    document.getElementById("quizLevel").textContent =
+        level.toUpperCase();
+
+    document.getElementById("questionText").textContent =
+        "Loading questions from Java...";
+
+    document.getElementById("answerList").innerHTML = "";
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("connectionStatus").textContent =
+        "● Connecting to CODEVANTA Java server...";
+
+    document.getElementById("connectionStatus").style.color =
+        "#d8b4fe";
+
+    document.getElementById("nextButton").disabled = true;
+
+    quizArea.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/questions?level=${level.toUpperCase()}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Java server could not load questions.");
+        }
+
+        currentQuestions = await response.json();
+
+        if (!Array.isArray(currentQuestions) ||
+            currentQuestions.length === 0) {
+            throw new Error("No questions found for this level.");
+        }
+
+        document.getElementById("connectionStatus").textContent =
+            "● Connected to CODEVANTA Java backend";
+
+        document.getElementById("connectionStatus").style.color =
+            "#86efac";
+
+        showQuestion();
+
+    } catch (error) {
+
+        clearInterval(timerInterval);
+
+        document.getElementById("questionText").textContent =
+            "Unable to load quiz questions.";
+
+        document.getElementById("connectionStatus").textContent =
+            "● Backend connection failed";
+
+        document.getElementById("connectionStatus").style.color =
+            "#ef4444";
+
+        document.getElementById("feedback").textContent =
+            error.message +
+            " Please check whether the Spring Boot server is running.";
+
+    }
+
+}
+
+function showQuestion() {
+
+    clearInterval(timerInterval);
+
+    answered = false;
+    requestInProgress = false;
+    seconds = 20;
+
+    const question = currentQuestions[questionIndex];
+
+    document.getElementById("timer").textContent = seconds;
+
+    document.getElementById("questionCount").textContent =
+        "Question " + (questionIndex + 1) +
+        " / " + currentQuestions.length;
+
+    document.getElementById("questionText").textContent =
+        question.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("scoreText").textContent =
+        "Score: " + score;
+
+    document.getElementById("currentXP").textContent =
+        totalXP + " XP";
+
+    document.getElementById("quizProgress").style.width =
+        (questionIndex / currentQuestions.length * 100) + "%";
+
+    const nextButton = document.getElementById("nextButton");
+
+    nextButton.disabled = true;
+
+    nextButton.textContent =
+        questionIndex === currentQuestions.length - 1
+            ? "View Results →"
+            : "Next Question →";
+
+    const answerList = document.getElementById("answerList");
+
+    answerList.innerHTML = "";
+
+    question.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer-btn";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(option, button);
+
+        answerList.appendChild(button);
+
+    });
+
+    timerInterval = setInterval(() => {
+
+        seconds--;
+
+        document.getElementById("timer").textContent = seconds;
+
+        if (seconds <= 0) {
+            timeUp();
+        }
+
+    }, 1000);
+
+}
+
+async function submitAnswer(selectedOption) {
+
+    const question = currentQuestions[questionIndex];
+
+    const response = await fetch(`${API_URL}/answer`, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            questionId: question.id,
+            selectedOption: selectedOption
+        })
+
+    });
+
+    if (!response.ok) {
+        throw new Error("Java could not validate your answer.");
+    }
+
+    return await response.json();
+
+}
+
+async function checkAnswer(option, selectedButton) {
+
+    if (answered || requestInProgress) return;
+
+    answered = true;
+    requestInProgress = true;
+
+    clearInterval(timerInterval);
+
+    const buttons = document.querySelectorAll(".answer-btn");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    document.getElementById("feedback").textContent =
+        "Checking your answer with Java...";
+
+    try {
+
+        const result = await submitAnswer(option);
+
+        displayAnswerResult(result, selectedButton);
+
+    } catch (error) {
+
+        answered = false;
+
+        buttons.forEach(button => {
+            button.disabled = false;
+        });
+
+        document.getElementById("feedback").textContent =
+            error.message + " Please select your answer again.";
+
+        timerInterval = setInterval(() => {
+
+            seconds--;
+
+            document.getElementById("timer").textContent = seconds;
+
+            if (seconds <= 0) {
+                timeUp();
+            }
+
+        }, 1000);
+
+    } finally {
+
+        requestInProgress = false;
+
+    }
+
+}
+
+function displayAnswerResult(result, selectedButton) {
+
+    const buttons = document.querySelectorAll(".answer-btn");
+
+    const correctButton = Array.from(buttons).find(
+        button => button.textContent === result.correctAnswer
+    );
+
+    if (result.correct) {
+
+        score++;
+        totalXP += result.points;
+
+        selectedButton.classList.add("correct");
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        if (correctButton) {
+            correctButton.classList.add("correct");
+        }
+
+    }
+
+    document.getElementById("feedback").textContent =
+        (result.correct ? "✓ " : "✗ ") +
+        result.message + " " + result.explanation;
+
+    document.getElementById("scoreText").textContent =
+        "Score: " + score;
+
+    document.getElementById("currentXP").textContent =
+        totalXP + " XP";
+
+    document.getElementById("nextButton").disabled = false;
+
+}
+
+async function timeUp() {
+
+    if (answered || requestInProgress) return;
+
+    answered = true;
+    requestInProgress = true;
+
+    clearInterval(timerInterval);
+
+    const buttons = document.querySelectorAll(".answer-btn");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    try {
+
+        const result = await submitAnswer("");
+
+        const correctButton = Array.from(buttons).find(
+            button => button.textContent === result.correctAnswer
+        );
+
+        if (correctButton) {
+            correctButton.classList.add("correct");
+        }
+
+        document.getElementById("feedback").textContent =
+            "⏰ Time's up! " + result.explanation;
+
+        document.getElementById("nextButton").disabled = false;
+
+    } catch (error) {
+
+        document.getElementById("feedback").textContent =
+            "Unable to check the answer. " + error.message;
+
+        document.getElementById("nextButton").disabled = true;
+
+    } finally {
+
+        requestInProgress = false;
+
+    }
+
+}
+
+function nextQuestion() {
+
+    if (!answered || requestInProgress) return;
+
+    if (questionIndex < currentQuestions.length - 1) {
+
+        questionIndex++;
+
+        showQuestion();
+
+    } else {
+
+        showResults();
+
+    }
+
+}
+
+function showResults() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("quizContent").style.display = "none";
+    document.getElementById("resultBox").style.display = "block";
+
+    const total = currentQuestions.length;
+
+    const percentage = Math.round(
+        (score / total) * 100
+    );
+
+    document.getElementById("finalScore").textContent =
+        score + " / " + total;
+
+    document.getElementById("resultMessage").textContent =
+        "You completed the " + selectedLevel +
+        " challenge with " + percentage +
+        "% accuracy and earned " + totalXP +
+        " XP. Keep learning and keep growing!";
+
+    document.getElementById("quizProgress").style.width =
+        "100%";
+
+}
+
+function restartQuiz() {
+
+    startQuiz(selectedLevel);
+
+}
+
+function closeQuiz() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("quizArea").style.display =
+        "none";
+
+    document.getElementById("arena").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
